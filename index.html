@@ -2,6 +2,14 @@
 <html lang="en" class="dark" data-theme="tron">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Apply the stored token set before first paint. The header switcher
+      // writes the same key; without this a returning reader sees Tron flash.
+      try {
+        var theme = localStorage.getItem('le.zz.theme')
+        if (theme) document.documentElement.dataset.theme = theme
+      } catch (error) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>le.zz — one command for a local MCP cluster</title>
     <meta

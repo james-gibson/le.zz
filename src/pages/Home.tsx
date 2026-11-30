@@ -165,6 +165,39 @@ export function Home() {
         </div>
       </section>
 
+
+      <section className="mx-auto w-full max-w-6xl px-4 pb-14 sm:px-6 sm:pb-16">
+        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-primary">
+              one row per call
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-[0.02em] text-foreground sm:text-4xl">
+              MCP traffic, as it happens.
+            </h2>
+            <p className="mt-4 text-base leading-7 text-foreground/80">
+              Every request and response is a row with a timing. Filter by tool, follow a call that
+              crosses the cluster, and open the raw JSONL on the context menu when the summary is
+              not enough.
+            </p>
+            <p className="mt-4 text-sm leading-6 text-muted-foreground">
+              The app watches; it does not proxy. If it is closed, the cluster keeps running — the
+              registry is the source of truth, not the viewer.
+            </p>
+          </div>
+          <HUDFrame label="ADHD // EVENTS" className="bg-card/30 p-0">
+            <img
+              src={asset('events.png')}
+              width={1120}
+              height={720}
+              alt="lezz.sea showing a filterable list of MCP requests and responses with timings"
+              className="block w-full"
+              loading="lazy"
+            />
+          </HUDFrame>
+        </div>
+      </section>
+
       <section className="border-y border-border/60 bg-card/20">
         <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
           <div className="grid gap-4 md:grid-cols-3">
