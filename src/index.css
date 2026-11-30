@@ -1,0 +1,819 @@
+@import "@fontsource/rajdhani/300.css";
+@import "@fontsource/rajdhani/400.css";
+@import "@fontsource/rajdhani/500.css";
+@import "@fontsource/rajdhani/600.css";
+@import "@fontsource/rajdhani/700.css";
+@import "@fontsource/orbitron/400.css";
+@import "@fontsource/orbitron/600.css";
+@import "@fontsource/orbitron/800.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Panel background - defined before @theme so it's available for utilities */
+:root {
+  --panel: #0c1421;
+  --font-rajdhani: "Rajdhani";
+  --font-orbitron: "Orbitron";
+  --font-geist-mono: "Geist Mono";
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --font-sans: var(--font-rajdhani), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-orbitron), system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-glow: var(--glow);
+  --color-glow-muted: var(--glow-muted);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+/* ============================================
+   THEME: TRON (User) - CYAN
+   Default theme - Classic Tron aesthetic
+   ============================================ */
+:root,
+[data-theme="tron"] {
+  --radius: 0.5rem;
+
+  /* Core Tron dark backgrounds - deep black with slight blue tint */
+  --background: oklch(0.06 0.02 250);
+  --foreground: oklch(0.95 0.02 220);
+
+  /* Tron Cyan - Primary accent color */
+  --primary: oklch(0.75 0.18 195);
+  --primary-foreground: oklch(0.1 0 0);
+
+  /* Cards & Popovers - Dark with subtle blue tint */
+  --card: oklch(0.1 0.02 250);
+  --card-foreground: oklch(0.92 0.02 220);
+  --popover: oklch(0.1 0.02 250);
+  --popover-foreground: oklch(0.92 0.02 220);
+
+  /* Secondary */
+  --secondary: oklch(0.18 0.05 200);
+  --secondary-foreground: oklch(0.95 0 0);
+
+  /* Muted */
+  --muted: oklch(0.15 0.03 200);
+  --muted-foreground: oklch(0.65 0 0);
+
+  /* Accent */
+  --accent: oklch(0.7 0.15 195);
+  --accent-foreground: oklch(0.1 0 0);
+
+  /* Destructive */
+  --destructive: oklch(0.55 0.25 30);
+
+  /* Borders with cyan glow */
+  --border: oklch(0.3 0.1 195);
+  --input: oklch(0.2 0.06 195);
+  --ring: oklch(0.75 0.18 195);
+
+  /* Glow effects - Cyan */
+  --glow: oklch(0.75 0.18 195);
+  --glow-muted: oklch(0.5 0.12 195);
+
+  /* Chart colors */
+  --chart-1: oklch(0.75 0.18 195);
+  --chart-2: oklch(0.65 0.15 210);
+  --chart-3: oklch(0.7 0.12 180);
+  --chart-4: oklch(0.6 0.18 200);
+  --chart-5: oklch(0.8 0.1 190);
+
+  /* Sidebar */
+  --sidebar: oklch(0.08 0.02 250);
+  --sidebar-foreground: oklch(0.92 0.02 220);
+  --sidebar-primary: oklch(0.75 0.18 195);
+  --sidebar-primary-foreground: oklch(0.1 0 0);
+  --sidebar-accent: oklch(0.18 0.05 200);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.3 0.1 195);
+  --sidebar-ring: oklch(0.75 0.18 195);
+}
+
+/* ============================================
+   THEME: ARES (God of War) - RED
+   White/bluish text with red/orange accents
+   ============================================ */
+[data-theme="ares"] {
+  --primary: oklch(0.6 0.25 25);
+  --primary-foreground: oklch(0.98 0 0);
+
+  --secondary: oklch(0.65 0.18 55);
+  --secondary-foreground: oklch(0.1 0 0);
+
+  --muted: oklch(0.15 0.02 250);
+  --muted-foreground: oklch(0.6 0.04 220);
+
+  --accent: oklch(0.7 0.2 50);
+  --accent-foreground: oklch(0.1 0 0);
+
+  --border: oklch(0.3 0.12 25);
+  --input: oklch(0.15 0.04 250);
+  --ring: oklch(0.6 0.25 25);
+
+  --glow: oklch(0.6 0.25 25);
+  --glow-muted: oklch(0.4 0.15 25);
+
+  --chart-1: oklch(0.6 0.25 25);
+  --chart-2: oklch(0.7 0.2 50);
+  --chart-3: oklch(0.55 0.22 35);
+  --chart-4: oklch(0.65 0.18 40);
+  --chart-5: oklch(0.75 0.15 60);
+
+  --sidebar-primary: oklch(0.6 0.25 25);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.7 0.2 50);
+  --sidebar-accent-foreground: oklch(0.1 0 0);
+  --sidebar-border: oklch(0.3 0.12 25);
+  --sidebar-ring: oklch(0.6 0.25 25);
+}
+
+/* ============================================
+   THEME: CLU (Program) - ORANGE
+   Antagonist theme
+   ============================================ */
+[data-theme="clu"] {
+  --primary: oklch(0.75 0.2 55);
+  --primary-foreground: oklch(0.1 0 0);
+
+  --secondary: oklch(0.18 0.06 50);
+  --secondary-foreground: oklch(0.95 0 0);
+
+  --muted: oklch(0.15 0.04 50);
+  --muted-foreground: oklch(0.65 0 0);
+
+  --accent: oklch(0.7 0.18 55);
+  --accent-foreground: oklch(0.1 0 0);
+
+  --border: oklch(0.3 0.1 55);
+  --input: oklch(0.2 0.06 55);
+  --ring: oklch(0.75 0.2 55);
+
+  --glow: oklch(0.75 0.2 55);
+  --glow-muted: oklch(0.5 0.12 55);
+
+  --chart-1: oklch(0.75 0.2 55);
+  --chart-2: oklch(0.7 0.18 45);
+  --chart-3: oklch(0.65 0.15 65);
+  --chart-4: oklch(0.8 0.15 50);
+  --chart-5: oklch(0.6 0.2 60);
+
+  --sidebar-primary: oklch(0.75 0.2 55);
+  --sidebar-accent: oklch(0.18 0.06 50);
+  --sidebar-border: oklch(0.3 0.1 55);
+  --sidebar-ring: oklch(0.75 0.2 55);
+}
+
+/* ============================================
+   THEME: ATHENA (Goddess of Wisdom) - YELLOW/GOLD
+   ============================================ */
+[data-theme="athena"] {
+  --primary: oklch(0.85 0.18 90);
+  --primary-foreground: oklch(0.1 0 0);
+
+  --secondary: oklch(0.18 0.05 85);
+  --secondary-foreground: oklch(0.95 0 0);
+
+  --muted: oklch(0.15 0.03 85);
+  --muted-foreground: oklch(0.65 0 0);
+
+  --accent: oklch(0.8 0.15 90);
+  --accent-foreground: oklch(0.1 0 0);
+
+  --border: oklch(0.35 0.1 90);
+  --input: oklch(0.2 0.06 90);
+  --ring: oklch(0.85 0.18 90);
+
+  --glow: oklch(0.85 0.18 90);
+  --glow-muted: oklch(0.55 0.12 90);
+
+  --chart-1: oklch(0.85 0.18 90);
+  --chart-2: oklch(0.8 0.15 100);
+  --chart-3: oklch(0.75 0.12 80);
+  --chart-4: oklch(0.7 0.18 95);
+  --chart-5: oklch(0.9 0.1 85);
+
+  --sidebar-primary: oklch(0.85 0.18 90);
+  --sidebar-accent: oklch(0.18 0.05 85);
+  --sidebar-border: oklch(0.35 0.1 90);
+  --sidebar-ring: oklch(0.85 0.18 90);
+}
+
+/* ============================================
+   THEME: APHRODITE (Goddess of Love) - PINK/MAGENTA
+   ============================================ */
+[data-theme="aphrodite"] {
+  --primary: oklch(0.7 0.22 340);
+  --primary-foreground: oklch(0.98 0 0);
+
+  --secondary: oklch(0.18 0.06 340);
+  --secondary-foreground: oklch(0.95 0 0);
+
+  --muted: oklch(0.15 0.04 340);
+  --muted-foreground: oklch(0.65 0 0);
+
+  --accent: oklch(0.65 0.2 340);
+  --accent-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.3 0.1 340);
+  --input: oklch(0.2 0.06 340);
+  --ring: oklch(0.7 0.22 340);
+
+  --glow: oklch(0.7 0.22 340);
+  --glow-muted: oklch(0.5 0.15 340);
+
+  --chart-1: oklch(0.7 0.22 340);
+  --chart-2: oklch(0.65 0.2 350);
+  --chart-3: oklch(0.75 0.18 330);
+  --chart-4: oklch(0.6 0.22 345);
+  --chart-5: oklch(0.8 0.15 335);
+
+  --sidebar-primary: oklch(0.7 0.22 340);
+  --sidebar-accent: oklch(0.18 0.06 340);
+  --sidebar-border: oklch(0.3 0.1 340);
+  --sidebar-ring: oklch(0.7 0.22 340);
+}
+
+/* ============================================
+   THEME: POSEIDON (God of Sea) - DEEP BLUE
+   ============================================ */
+[data-theme="poseidon"] {
+  --primary: oklch(0.6 0.2 250);
+  --primary-foreground: oklch(0.98 0 0);
+
+  --secondary: oklch(0.18 0.06 250);
+  --secondary-foreground: oklch(0.95 0 0);
+
+  --muted: oklch(0.15 0.04 250);
+  --muted-foreground: oklch(0.65 0 0);
+
+  --accent: oklch(0.55 0.18 250);
+  --accent-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.28 0.1 250);
+  --input: oklch(0.2 0.06 250);
+  --ring: oklch(0.6 0.2 250);
+
+  --glow: oklch(0.6 0.2 250);
+  --glow-muted: oklch(0.4 0.12 250);
+
+  --chart-1: oklch(0.6 0.2 250);
+  --chart-2: oklch(0.55 0.18 260);
+  --chart-3: oklch(0.65 0.15 240);
+  --chart-4: oklch(0.5 0.2 255);
+  --chart-5: oklch(0.7 0.12 245);
+
+  --sidebar-primary: oklch(0.6 0.2 250);
+  --sidebar-accent: oklch(0.18 0.06 250);
+  --sidebar-border: oklch(0.28 0.1 250);
+  --sidebar-ring: oklch(0.6 0.2 250);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    /* Disabled smooth scroll to prevent navigation issues */
+    /* scroll-behavior: smooth; */
+  }
+
+  body {
+    font-family: var(--font-rajdhani), system-ui, sans-serif;
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-orbitron), system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* ============================================
+   TRON GLOW UTILITIES
+   ============================================ */
+@layer utilities {
+  .glow {
+    box-shadow:
+      0 0 5px var(--glow),
+      0 0 10px var(--glow-muted),
+      0 0 20px var(--glow-muted);
+  }
+
+  .glow-sm {
+    box-shadow:
+      0 0 3px var(--glow),
+      0 0 6px var(--glow-muted);
+  }
+
+  .glow-lg {
+    box-shadow:
+      0 0 10px var(--glow),
+      0 0 20px var(--glow-muted),
+      0 0 40px var(--glow-muted),
+      0 0 60px var(--glow-muted);
+  }
+
+  .glow-text {
+    text-shadow:
+      0 0 5px var(--glow),
+      0 0 10px var(--glow-muted),
+      0 0 20px var(--glow-muted);
+  }
+
+  .glow-border {
+    border-color: var(--glow);
+    box-shadow:
+      0 0 5px var(--glow),
+      inset 0 0 5px var(--glow-muted);
+  }
+
+  /* Animated glow pulse */
+  .glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%,
+    100% {
+      box-shadow:
+        0 0 5px var(--glow),
+        0 0 10px var(--glow-muted);
+    }
+    50% {
+      box-shadow:
+        0 0 10px var(--glow),
+        0 0 20px var(--glow),
+        0 0 30px var(--glow-muted);
+    }
+  }
+
+  /* CRT scanline overlay — primary-colored, used on panels/headers */
+  .crt-scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      var(--primary),
+      var(--primary) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  /* Scanline effect */
+  .scanlines {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scanlines::before {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    content: "";
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.1) 2px,
+      rgba(0, 0, 0, 0.1) 4px
+    );
+  }
+
+  /* Grid floor effect */
+  .grid-floor {
+    background-image:
+      linear-gradient(var(--glow-muted) 1px, transparent 1px),
+      linear-gradient(90deg, var(--glow-muted) 1px, transparent 1px);
+    background-position: center center;
+    background-size: 50px 50px;
+  }
+
+  /* Circuit pattern */
+  .circuit-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0v20M30 40v20M0 30h20M40 30h20M30 30m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0' fill='none' stroke='%23333' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 60px 60px;
+  }
+
+  /* Neon text */
+  .neon-text {
+    color: var(--glow);
+    text-shadow:
+      0 0 5px var(--glow),
+      0 0 10px var(--glow),
+      0 0 20px var(--glow),
+      0 0 40px var(--glow);
+  }
+
+  /* Font display utility */
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* ============================================
+   COMPONENT OVERRIDES FOR TRON AESTHETIC
+   ============================================ */
+.btn-glow {
+  transition-duration: 300ms;
+  transition-property: all;
+}
+
+.btn-glow:hover {
+  box-shadow:
+    0 0 5px var(--glow),
+    0 0 10px var(--glow-muted),
+    0 0 20px var(--glow-muted);
+}
+
+.card-tron {
+  border-color: var(--border);
+  border-width: 1px;
+  transition-duration: 300ms;
+  transition-property: all;
+}
+
+.card-tron:hover {
+  border-color: var(--glow);
+  box-shadow:
+    0 0 5px var(--glow),
+    inset 0 0 5px var(--glow-muted);
+}
+
+.input-tron:focus {
+  border-color: var(--glow);
+  box-shadow:
+    0 0 3px var(--glow),
+    0 0 6px var(--glow-muted);
+}
+
+/* ============================================
+   GRIDCN PROSE - Markdown rendering (docs, contributing)
+   ============================================ */
+.gridcn-prose {
+  font-family: var(--font-rajdhani), system-ui, sans-serif;
+  font-size: 0.975rem;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+
+.gridcn-prose > * + * {
+  margin-top: 1.25rem;
+}
+
+.gridcn-prose h1,
+.gridcn-prose h2,
+.gridcn-prose h3,
+.gridcn-prose h4 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-orbitron), system-ui, sans-serif;
+  line-height: 1.25;
+  color: var(--foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.gridcn-prose h1,
+.gridcn-prose .gridcn-prose-title {
+  font-size: 1.75rem;
+}
+/* Demoted "# Title" from markdown: an h2 that keeps the h1 look. */
+.gridcn-prose .gridcn-prose-title {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.gridcn-prose h2 {
+  padding-bottom: 0.5rem;
+  font-size: 1.35rem;
+  border-bottom: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+}
+.gridcn-prose h3 {
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+.gridcn-prose h4 {
+  font-size: 0.95rem;
+  color: var(--primary);
+}
+
+.gridcn-prose p {
+  color: color-mix(in oklch, var(--foreground) 85%, transparent);
+}
+
+.gridcn-prose a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklch, var(--primary) 40%, transparent);
+  text-underline-offset: 3px;
+  transition:
+    text-shadow 200ms ease,
+    text-decoration-color 200ms ease;
+}
+
+.gridcn-prose a:hover {
+  text-decoration-color: var(--primary);
+  text-shadow: 0 0 8px var(--primary);
+}
+
+.gridcn-prose strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.gridcn-prose ul,
+.gridcn-prose ol {
+  padding-left: 1.5rem;
+}
+
+.gridcn-prose ul {
+  list-style: none;
+}
+.gridcn-prose ul > li {
+  position: relative;
+  padding-left: 0.25rem;
+}
+.gridcn-prose ul > li::before {
+  position: absolute;
+  top: 0.7em;
+  left: -1rem;
+  width: 0.35rem;
+  height: 1px;
+  content: "";
+  background: var(--primary);
+}
+
+.gridcn-prose ol {
+  list-style: decimal;
+}
+.gridcn-prose ol > li::marker {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.85em;
+  color: var(--primary);
+}
+
+.gridcn-prose li + li {
+  margin-top: 0.4rem;
+}
+
+.gridcn-prose code {
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.85em;
+  color: var(--primary);
+  background: color-mix(in oklch, var(--primary) 8%, transparent);
+  border: 1px solid color-mix(in oklch, var(--primary) 20%, transparent);
+}
+
+.gridcn-prose pre code {
+  padding: 0;
+  font-size: 0.85rem;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+.gridcn-prose .gridcn-shiki {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  background: #000;
+  border: 1px solid color-mix(in oklch, var(--primary) 25%, transparent);
+}
+
+.gridcn-prose .gridcn-shiki pre {
+  padding: 1rem 1.25rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.825rem;
+  line-height: 1.6;
+  background: transparent !important;
+}
+
+.gridcn-prose hr {
+  height: 1px;
+  margin: 2rem 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--primary) 50%, transparent),
+    transparent
+  );
+  border: 0;
+}
+
+.gridcn-prose blockquote {
+  padding: 0.25rem 0 0.25rem 1rem;
+  color: color-mix(in oklch, var(--foreground) 75%, transparent);
+  background: color-mix(in oklch, var(--primary) 5%, transparent);
+  border-left: 2px solid var(--primary);
+}
+
+.gridcn-prose table {
+  width: 100%;
+  font-size: 0.85rem;
+  border-collapse: collapse;
+}
+
+.gridcn-prose th,
+.gridcn-prose td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border: 1px solid color-mix(in oklch, var(--border) 60%, transparent);
+}
+
+.gridcn-prose th {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  background: color-mix(in oklch, var(--primary) 8%, transparent);
+}
+
+/* ============================================
+   SHIKI CODE BLOCK - LINE NUMBERS
+   pheralb/code-blocks CSS counter approach
+   ============================================ */
+pre.shiki-line-numbers code {
+  counter-reset: step;
+  counter-increment: step 0;
+}
+
+pre.shiki-line-numbers code .line::before {
+  display: inline-block;
+  width: 3ch;
+  margin-right: 1.5ch;
+  color: var(--foreground, #a1a1aa);
+  text-align: right;
+  -webkit-user-select: none;
+  user-select: none;
+  content: counter(step);
+  counter-increment: step;
+  opacity: 0.15;
+}
+
+/* ============================================
+   SCROLLBAR - Tron-style, theme-aware
+   Re-colors per data-theme via --primary
+   ============================================ */
+* {
+  scrollbar-color: color-mix(in oklch, var(--primary) 55%, transparent)
+    transparent;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: color-mix(in oklch, var(--background) 92%, var(--primary) 8%);
+  border-left: 1px solid color-mix(in oklch, var(--border) 60%, transparent);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--primary) 55%, transparent);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  box-shadow: inset 0 0 6px color-mix(in oklch, var(--primary) 40%, transparent);
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+  background-clip: padding-box;
+  box-shadow:
+    inset 0 0 8px color-mix(in oklch, var(--primary) 80%, transparent),
+    0 0 8px color-mix(in oklch, var(--primary) 50%, transparent);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background: var(--primary);
+  background-clip: padding-box;
+  box-shadow:
+    inset 0 0 10px var(--primary),
+    0 0 12px color-mix(in oklch, var(--primary) 70%, transparent);
+}
+
+*::-webkit-scrollbar-corner {
+  background: var(--background);
+}
+
+/* ============================================
+   le.zz — the site's own layer
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* The docs are read, not shouted. The theme uppercases every heading; the
+   article keeps sentence case so a page's title is not a billboard. */
+article h1,
+article h2,
+article h3,
+article h4 {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-orbitron), system-ui, sans-serif;
+}
+
+article h2 {
+  letter-spacing: 0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--primary) 35%, transparent);
+  color: var(--foreground);
+}
+
+/* A path, a URL or a slug is one unbreakable token; break it rather than let
+   the page scroll sideways at 320px. */
+article p,
+article li,
+article td,
+article th,
+article h2,
+article h3,
+article blockquote {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
