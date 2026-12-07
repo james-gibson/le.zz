@@ -8,10 +8,17 @@ interface DiagnosticMetric {
   value: number;
 }
 
+type DiagnosticUnit = "count" | "percent";
+
 interface DiagnosticsPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   metrics: DiagnosticMetric[];
   status?: "online" | "offline" | "degraded";
   title?: string;
+  /**
+   * The metrics on this panel share a unit. Counts must not be rendered as a
+   * percentage of 100, and a count has no meaningful `AVG LOAD`.
+   */
+  unit?: DiagnosticUnit;
 }
 
 const statusDot: Record<string, string> = {
@@ -46,10 +53,16 @@ const metricBarGlow: Record<string, string> = {
 
 function getMetricStatus(
   value: number,
+  unit: DiagnosticUnit,
   explicit?: "ok" | "warning" | "critical"
 ) {
   if (explicit) {
     return explicit;
+  }
+  if (unit === "count") {
+    // A count is not a percentage of a health budget. Require a caller to
+    // choose an alert state for it rather than inferring one from the number.
+    return "ok";
   }
   if (value >= 80) {
     return "critical";
@@ -64,6 +77,7 @@ export function DiagnosticsPanel({
   metrics,
   title = "DIAGNOSTICS",
   status = "online",
+  unit = "percent",
   className,
   ...props
 }: DiagnosticsPanelProps) {
@@ -149,9 +163,13 @@ export function DiagnosticsPanel({
       {/* Metrics */}
       <div className="space-y-3 p-4">
         {metrics.map((metric, i) => {
-          const mStatus = getMetricStatus(metric.value, metric.status);
+          const mStatus = getMetricStatus(metric.value, unit, metric.status);
           const clamped = Math.max(0, Math.min(100, metric.value));
           const isFilled = filledBars[i];
+          const renderedValue =
+            unit === "count"
+              ? Math.round(metric.value).toLocaleString("en-US")
+              : `${Math.round(clamped)}%`;
           return (
             <div key={i} className="space-y-1">
               <div className="flex items-center justify-between">
@@ -159,8 +177,12 @@ export function DiagnosticsPanel({
                   {metric.label}
                 </span>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-foreground/90 text-xs">
-                    {Math.round(clamped)}%
+                  <span
+                    className="font-mono text-foreground/90 text-xs"
+                    data-metric={metric.label}
+                    data-rendered-value={renderedValue}
+                  >
+                    {renderedValue}
                   </span>
                   <span
                     className={cn(
@@ -173,32 +195,36 @@ export function DiagnosticsPanel({
                   </span>
                 </div>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-foreground/10">
-                <div
-                  className={cn(
-                    "h-full rounded-full transition-all duration-700 ease-out",
-                    metricBarColor[mStatus],
-                    isFilled && metricBarGlow[mStatus]
-                  )}
-                  style={{ width: isFilled ? `${clamped}%` : "0%" }}
-                />
-              </div>
+              {unit === "percent" ? (
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-foreground/10">
+                  <div
+                    className={cn(
+                      "h-full rounded-full transition-all duration-700 ease-out",
+                      metricBarColor[mStatus],
+                      isFilled && metricBarGlow[mStatus]
+                    )}
+                    style={{ width: isFilled ? `${clamped}%` : "0%" }}
+                  />
+                </div>
+              ) : null}
             </div>
           );
         })}
       </div>
 
-      {/* Summary bar */}
-      <div className="border-border/50 border-t px-4 py-2">
-        <div className="flex items-center justify-between">
-          <span className="text-[10px] text-foreground/60 uppercase tracking-widest">
-            AVG LOAD
-          </span>
-          <span className="font-mono text-foreground/80 text-xs">
-            {avgValue}%
-          </span>
+      {/* Summary bar. A count has no meaningful percentage average. */}
+      {unit === "percent" ? (
+        <div className="border-border/50 border-t px-4 py-2">
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] text-foreground/60 uppercase tracking-widest">
+              AVG LOAD
+            </span>
+            <span className="font-mono text-foreground/80 text-xs">
+              {avgValue}%
+            </span>
+          </div>
         </div>
-      </div>
+      ) : null}
 
       {/* Corner decorations */}
       <div className="pointer-events-none absolute top-0 left-0 h-4 w-4 border-primary/50 border-t-2 border-l-2" />

@@ -92,6 +92,7 @@ export function Home() {
               className="mt-4"
               title="CLUSTER"
               status="online"
+              unit="count"
               metrics={[
                 { label: 'LIGHTS', value: 12, status: 'ok' },
                 { label: 'EVENTS / MIN', value: 34, status: 'ok' },
