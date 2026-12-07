@@ -143,6 +143,7 @@ export function Design() {
           <Panel title="Diagnostics" source="thegridcn/diagnostics-panel">
             <DiagnosticsPanel
               status="degraded"
+              unit="count"
               metrics={[
                 { label: 'LIGHTS', value: 44 },
                 { label: 'EVENTS', value: 61 },
